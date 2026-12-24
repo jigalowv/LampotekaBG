@@ -1,6 +1,14 @@
 {
-  "name": "dice-test",
-  "main": "worker/index.js",
+  "name": "lampotekabg",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist/client/browser" }
+  "assets": {
+    "directory": "dist/web/browser",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "APP_URL": "https://lampotekabg.vjigalowwork.workers.dev" },
+  "d1_databases": [{ "binding": "DB", "database_name": "lampotekabg", "database_id": "1583ebf2-44dc-461c-9f24-49dc16b7abde" }],
+  "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "ChatRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }]
 }

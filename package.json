@@ -1,20 +1,38 @@
 {
-  "name": "dice-test",
+  "name": "lampotekabg",
   "private": true,
-  "scripts": { "start": "ng build && wrangler dev", "build": "ng build", "deploy": "ng build && wrangler deploy" },
+  "type": "module",
+  "scripts": {
+    "dev:api": "wrangler dev",
+    "dev:web": "ng serve",
+    "build": "ng build",
+    "db:local": "wrangler d1 migrations apply lampotekabg --local",
+    "db:remote": "wrangler d1 migrations apply lampotekabg --remote",
+    "deploy": "ng build && wrangler deploy"
+  },
   "dependencies": {
-    "@angular/common": "21.2.28",
-    "@angular/compiler": "21.2.28",
-    "@angular/core": "21.2.28",
-    "@angular/platform-browser": "21.2.28",
-    "rxjs": "~7.8.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "hono": "^4",
+    "rxjs": "^7.8.0",
     "tslib": "^2.8.0"
   },
   "devDependencies": {
-    "@angular/build": "21.2.28",
-    "@angular/cli": "21.2.28",
-    "@angular/compiler-cli": "21.2.28",
-    "typescript": "~5.9.0",
-    "wrangler": "^4.0.0"
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@cloudflare/workers-types": "^5",
+    "typescript": "~6.0.0",
+    "wrangler": "^4"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true,
+    "workerd@1.20261217.1": true
   }
 }
