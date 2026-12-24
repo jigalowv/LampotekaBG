@@ -1,0 +1,8 @@
+ALTER TABLE users ADD COLUMN handle TEXT;
+
+CREATE TABLE rooms (
+  code TEXT PRIMARY KEY,
+  game TEXT NOT NULL,
+  password_hash TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

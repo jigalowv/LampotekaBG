@@ -1,0 +1,34 @@
+<h1>Комната #{{ code }}</h1>
+@if (!online()) {
+  <p>
+    Подключаемся. Если долго не получается, войдите по коду с главной.
+  </p>
+}
+
+<div class="log" aria-live="polite">
+  <div>
+    @for (m of messages(); track m.id) {
+      <p>
+        <span class="token" [style.background]="color(m.name)"></span>
+        <b>{{ m.name }}</b>
+        @if (m.kind === 'guest') {
+          <small>(гость)</small>
+        }
+        {{ m.text }}
+      </p>
+    } @empty {
+      <p>Пока тихо. Напишите первое сообщение.</p>
+    }
+  </div>
+</div>
+
+<form class="row" (submit)="$event.preventDefault(); send(box)">
+  <input
+    #box
+    aria-label="Сообщение"
+    placeholder="Сообщение"
+    maxlength="500"
+    autocomplete="off"
+  />
+  <button [disabled]="!online()">Отправить</button>
+</form>

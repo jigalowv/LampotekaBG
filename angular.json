@@ -5,5 +5,10 @@
       "browser": "web/main.ts", "index": "web/index.html", "styles": ["web/styles.css"],
       "tsConfig": "tsconfig.json", "outputPath": "dist/web" } },
     "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "web:build", "proxyConfig": "proxy.conf.json" } }
-  } } }
+  }
+}
+},
+"cli": {
+"analytics": false
+}
 }

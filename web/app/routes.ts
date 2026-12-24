@@ -1,15 +1,37 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, Routes } from '@angular/router';
+import { CanActivateFn, Routes } from '@angular/router';
 import { AuthService } from './auth.service';
 
-const signedIn: CanActivateFn = async () => {
-  const router = inject(Router);
-  return (await inject(AuthService).load()) ? true : router.parseUrl('/login');
+const ensureUser: CanActivateFn = async () => {
+  const auth = inject(AuthService);
+  if (!(await auth.load())) {
+    await auth.guest();
+    await auth.load();
+  }
+  return true;
 };
 
-// новые разделы сайта добавляются сюда
 export const routes: Routes = [
-  { path: 'login', loadComponent: () => import('./login.page').then((m) => m.LoginPage) },
-  { path: 'chat', canActivate: [signedIn], loadComponent: () => import('./chat.page').then((m) => m.ChatPage) },
-  { path: '**', redirectTo: 'chat' },
+  {
+    path: '',
+    canActivate: [ensureUser],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./home.page').then((m) => m.HomePage),
+      },
+      {
+        path: 'rules/:game',
+        loadComponent: () =>
+          import('./rules.page').then((m) => m.RulesPage),
+      },
+      {
+        path: 'room/:code',
+        loadComponent: () =>
+          import('./room.page').then((m) => m.RoomPage),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
 ];

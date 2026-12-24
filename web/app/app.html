@@ -1,0 +1,45 @@
+<header>
+  <a
+    class="button"
+    href="https://discord.gg/ВАШ-КОД"
+    target="_blank"
+    rel="noopener"
+    aria-label="Сообщество Discord"
+    >💬</a
+  >
+  <a class="logo" routerLink="/">Lampoteka BG</a>
+
+  @if (auth.user(); as u) {
+    <button (click)="open.set(!open())">{{ u.name }} 👤</button>
+    @if (open()) {
+      <div class="card profile">
+        <input
+          #nick
+          aria-label="Ник"
+          placeholder="nickname"
+          maxlength="24"
+          [value]="u.nickname ?? u.discordName ?? ''"
+        />
+        <button (click)="save(nick.value)">Сохранить</button>
+        <p role="alert">{{ error() }}</p>
+
+        @if (u.kind === 'discord') {
+          <p>
+            Discord: {{ u.discordName }}<br />
+            Name: {{ u.handle }}<br />
+            ID: {{ u.id }}
+          </p>
+          <button (click)="save('')">Взять ник из Discord</button>
+          <button (click)="logout()">Выйти</button>
+        } @else {
+          <a class="button" href="/api/auth/discord">
+            Авторизоваться через Discord
+          </a>
+        }
+      </div>
+    }
+  }
+</header>
+
+<main><router-outlet /></main>
+<footer>© 2026 Lampoteka BG</footer>

@@ -1,0 +1,50 @@
+<ul>
+  <li>
+    <button aria-label="Играть" (click)="dlg.showModal()">▶</button>
+    <a class="button" routerLink="/rules/shelter" aria-label="Правила">?</a>
+    Укрытие
+  </li>
+</ul>
+
+<dialog #dlg class="card">
+  <div class="row">
+    <button [class.active]="tab() === 'join'" (click)="select('join')">
+      join
+    </button>
+    <button [class.active]="tab() === 'create'" (click)="select('create')">
+      create
+    </button>
+    <button aria-label="Закрыть" (click)="dlg.close()">✕</button>
+  </div>
+
+  @if (tab() === 'join') {
+    <input
+      #code
+      placeholder="#code"
+      aria-label="Код комнаты"
+      (input)="needPassword.set(false)"
+    />
+    @if (needPassword()) {
+      <input
+        #pass
+        type="password"
+        placeholder="Введите пароль"
+        aria-label="Пароль"
+        (input)="password.set(pass.value)"
+      />
+    }
+    <button (click)="join(code.value)">
+      {{ needPassword() ? 'Подтвердить' : 'join by code' }}
+    </button>
+  } @else {
+    <input
+      #newPass
+      type="password"
+      placeholder="password (можно пусто)"
+      aria-label="Пароль комнаты"
+      (input)="password.set(newPass.value)"
+    />
+    <button (click)="create()">create</button>
+  }
+  <p role="alert">{{ error() }}</p>
+</dialog>

@@ -3,4 +3,6 @@ import { provideRouter } from '@angular/router';
 import { App } from './app/app';
 import { routes } from './app/routes';
 
-bootstrapApplication(App, { providers: [provideRouter(routes)] }).catch(console.error);
+bootstrapApplication(App, {
+  providers: [provideRouter(routes)],
+}).catch(console.error);
